@@ -90,10 +90,10 @@ json LaneEventAccumulator::getOutputJson(const OutputMetric & output_metric) con
     return j;
   }
 
-  // Include the ongoing episode in the snapshot without closing it.
+  // Count the ongoing episode even if it started at the last sample.
   for (const auto & [state, stored_stats] : stats_by_state_) {
     auto stats = stored_stats;
-    if (stats.current_duration_s > 0.0) {
+    if (state == prev_state_) {
       stats.duration_accumulator.add(stats.current_duration_s);
       stats.total_duration_s += stats.current_duration_s;
     }
